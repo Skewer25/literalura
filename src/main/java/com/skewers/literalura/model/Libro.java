@@ -8,26 +8,28 @@ public class Libro {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private String autorNombre;
+    @ManyToOne
+    @JoinColumn(name = "autor_id")
+    private Autor autor;
     private String titulo;
     private String idiomas;
     private int numeroDescargas;
 
     public Libro(){}
 
-    public Libro(DatosLibro datosLibro, DatosAutor datosAutor){
-        this.autorNombre = datosAutor.nombreAutor();
+    public Libro(DatosLibro datosLibro, Autor autor){
+        this.autor = autor;
         this.titulo = datosLibro.titulo();
         this.idiomas = String.join(", ", datosLibro.idiomas());
         this.numeroDescargas = datosLibro.numeroDescargas();
     }
 
-    public String getAutorNombre() {
-        return autorNombre;
+    public Autor getAutor() {
+        return autor;
     }
 
-    public void setAutorNombre(String autorNombre) {
-        this.autorNombre = autorNombre;
+    public void setAutor(Autor autor) {
+        this.autor = autor;
     }
 
     public Long getId() {
@@ -71,6 +73,9 @@ public class Libro {
         Idioma(s):   %s
         Descargas:   %,d
         ========================================""",
-                titulo, autorNombre, idiomas, numeroDescargas);
+                titulo,
+                autor != null ? autor.getNombreAutor() : "Desconocido",
+                idiomas,
+                numeroDescargas);
     }
 }

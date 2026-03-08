@@ -53,4 +53,17 @@ public class Autor {
     public void setFechaDeceso(int fechaDeceso) {
         this.fechaDeceso = fechaDeceso;
     }
+
+    @Override
+    public String toString() {
+        return String.format("""
+                ========================================
+                Autor:       %s
+                Fecha de nacimiento: %d
+                Fecha de fallecimiento: %s
+                ========================================""",
+                nombre != null ? nombre : "Desconocido",
+                fechaNacimiento != null ? fechaNacimiento : 0,
+                fechaDeceso != null ? fechaDeceso : "Aún vivo");
+    }
 }
